@@ -15,7 +15,7 @@ dependencies:
   cloud_firestore: ^7.2.0
   firebase_storage: ^14.1.0
   provider: ^6.0.5
-  google_fonts: ^8.0.0
+  google_fonts: ^9.0.0
   http: ^1.1.0
   cached_network_image: 4.0.7
   intl: ^0.20.3
