@@ -26,7 +26,9 @@ class Video {
 }
 
 class LmsDataService {
-  String get baseUrl => Env.lmsBaseUrl;
+  /// API origin, from `--dart-define=LMS_BASE_URL=...` (see [Env]).
+  /// Static so screens can build media URLs without a service instance.
+  static const String baseUrl = Env.lmsBaseUrl;
   final http.Client _client;
   static String? _authToken;
 
