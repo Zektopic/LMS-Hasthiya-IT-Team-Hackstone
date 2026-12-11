@@ -9,13 +9,30 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]
 
   - package-ecosystem: "bundler"
     directory: "/android"
     schedule:
       interval: "monthly"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Majors need migration work; upgrade them deliberately.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "pub"
     directory: "/"
     schedule:
       interval: "monthly"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Majors need migration work; upgrade them deliberately.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
