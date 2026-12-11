@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:hackston_lms/env.dart';
 import 'package:hackston_lms/studies/lms/data_service.dart';
 
 class MockClient extends http.BaseClient {
@@ -21,8 +22,8 @@ class MockClient extends http.BaseClient {
 
 void main() {
   group('LmsDataService Tests', () {
-    test('baseUrl defaults to https://api.hackston-lms.com', () {
-      expect(LmsDataService.baseUrl, 'https://api.hackston-lms.com');
+    test('baseUrl comes from Env (LMS_BASE_URL)', () {
+      expect(LmsDataService.baseUrl, Env.lmsBaseUrl);
     });
 
     test('login sends request to the correct URL', () async {

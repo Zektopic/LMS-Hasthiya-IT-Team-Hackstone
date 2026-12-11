@@ -40,6 +40,14 @@ jobs:
           java-version: "21"
           distribution: temurin
 
+      # The self-hosted runner image ships no Android SDK. Install the
+      # command-line tools and accept the licences so Gradle can fetch the
+      # platform, build-tools and NDK that the Flutter build asks for.
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          log-accepted-android-sdk-licenses: false
+
       - name: Clone Flutter repository with stable channel
         uses: subosito/flutter-action@v2
         with:
@@ -92,6 +100,9 @@ jobs:
     name: Create GitHub Release
     runs-on: [self-hosted, manupa-hnx]
     needs: [get-version, build-android, build-web]
+    # Publish only from main. A manual run on another branch still builds
+    # the APK and web bundle (useful for testing) but creates no release.
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
     steps:
