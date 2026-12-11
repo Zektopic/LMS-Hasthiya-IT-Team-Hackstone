@@ -17,7 +17,7 @@ dependencies:
   provider: ^6.0.5
   google_fonts: ^8.0.0
   http: ^1.1.0
-  cached_network_image: 4.0.7
+  cached_network_image: 4.1.1
   intl: ^0.20.3
   video_player: ^2.14.1
   chewie: ^1.18.1
