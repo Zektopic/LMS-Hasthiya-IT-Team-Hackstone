@@ -85,6 +85,13 @@ new_gallery/ios/
 new_gallery/android/
 node_modules/
 
+# Android signing secrets
+**/android/key.properties
+*.jks
+*.keystore
+
 # Environment files
 .env
+.env.*
+!.env.example
 lib/env.g.dart

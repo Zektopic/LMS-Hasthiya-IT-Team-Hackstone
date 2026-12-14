@@ -12,8 +12,9 @@ on:
           - staging
           - prod
 
-# Declare default permissions as read only.
-permissions: read-all
+# Declare default permissions following the principle of least privilege.
+permissions:
+  contents: read
 
 jobs:
   build-and-deploy:
@@ -39,6 +40,7 @@ jobs:
 
       # Build and deploy (by default, to staging).
       - run: flutter build -v web --release
-      - run: firebase deploy --only hosting:${{ github.event.inputs.environment || 'staging' }}
+      - run: firebase deploy --only "hosting:${DEPLOY_ENV}"
         env:
+          DEPLOY_ENV: ${{ github.event.inputs.environment || 'staging' }}
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}

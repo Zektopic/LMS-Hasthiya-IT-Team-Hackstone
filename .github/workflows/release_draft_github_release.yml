@@ -9,8 +9,9 @@ on:
         default: "v2.10.0"
         type: string
 
-# Declare default permissions as read only.
-permissions: read-all
+# Declare default permissions following the principle of least privilege.
+permissions:
+  contents: read
 
 jobs:
   draft-release:
@@ -98,11 +99,15 @@ jobs:
       - name: Configure Keystore for Android
         if: matrix.target == 'Android'
         run: |
-          echo "$PLAY_STORE_UPLOAD_KEY" | base64 --decode > app/upload-keystore.jks
-          echo "storeFile=upload-keystore.jks" >> key.properties
-          echo "keyAlias=$KEYSTORE_KEY_ALIAS" >> key.properties
-          echo "storePassword=$KEYSTORE_STORE_PASSWORD" >> key.properties
-          echo "keyPassword=$KEYSTORE_KEY_PASSWORD" >> key.properties
+          printf '%s' "$PLAY_STORE_UPLOAD_KEY" | base64 --decode > app/upload-keystore.jks
+          chmod 600 app/upload-keystore.jks
+          {
+            printf 'storeFile=%s\n' "upload-keystore.jks"
+            printf 'keyAlias=%s\n' "$KEYSTORE_KEY_ALIAS"
+            printf 'storePassword=%s\n' "$KEYSTORE_STORE_PASSWORD"
+            printf 'keyPassword=%s\n' "$KEYSTORE_KEY_PASSWORD"
+          } > key.properties
+          chmod 600 key.properties
         env:
           PLAY_STORE_UPLOAD_KEY: ${{ secrets.PLAY_STORE_UPLOAD_KEY }}
           KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
