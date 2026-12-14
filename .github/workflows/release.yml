@@ -6,8 +6,9 @@ on:
       - main
   workflow_dispatch:
 
-# Declare default permissions as read only.
-permissions: read-all
+# Declare default permissions following the principle of least privilege.
+permissions:
+  contents: read
 
 jobs:
   # ── 1. Extract version from pubspec.yaml ──────────────────────────────────
@@ -49,7 +50,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
 
       - name: Clone Flutter repository with stable channel
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
 
@@ -62,7 +63,7 @@ jobs:
       - run: flutter build apk --release
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
@@ -74,7 +75,7 @@ jobs:
     needs: get-version
     steps:
       - name: Clone Flutter repository with stable channel
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
 
@@ -90,7 +91,7 @@ jobs:
         run: tar czf web-release.tar.gz -C build/web .
 
       - name: Upload web artifact
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-web
           path: web-release.tar.gz

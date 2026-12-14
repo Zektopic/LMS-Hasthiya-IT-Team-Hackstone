@@ -5,8 +5,9 @@ on:
       - main
   pull_request:
 
-# Declare default permissions as read only.
-permissions: read-all
+# Declare default permissions following the principle of least privilege.
+permissions:
+  contents: read
 
 jobs:
   unit-test:
