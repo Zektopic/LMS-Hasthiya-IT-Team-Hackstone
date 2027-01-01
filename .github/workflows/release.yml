@@ -50,7 +50,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
 
       - name: Clone Flutter repository with stable channel
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
           channel: stable
 
@@ -75,7 +75,7 @@ jobs:
     needs: get-version
     steps:
       - name: Clone Flutter repository with stable channel
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
           channel: stable
 
@@ -120,7 +120,7 @@ jobs:
           path: artifacts/web
 
       - name: Create release and upload assets
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5
         with:
           tag_name: ${{ needs.get-version.outputs.version }}
           name: Release ${{ needs.get-version.outputs.version }}
